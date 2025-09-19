@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Метро Касимова</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .metro-map {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .metro-line {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .station {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #fff;
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            font-weight: bold;
+            text-align: center;
+            padding: 5px;
+        }
+        
+        .station:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+        
+        .station.active {
+            background: #ff5252;
+            box-shadow: 0 0 20px #ff5252;
+        }
+        
+        .station::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 5px;
+            background: #fff;
+            right: -20px;
+        }
+        
+        .station:last-child::after {
+            display: none;
+        }
+        
+        .line-name {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .station-info {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 20px;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .station-info.active {
+            display: block;
+        }
+        
+        .station-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #ffdd59;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .station-description {
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+        
+        .history-section {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .history-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #ffdd59;
+        }
+        
+        .history-content {
+            line-height: 1.6;
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .metro-line {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .station::after {
+                width: 5px;
+                height: 20px;
+                right: 0;
+                bottom: -20px;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Метрополитен Касимова</h1>
+            <p class="subtitle">Первое в России метро, построенное в историческом городе с богатым культурным наследием. Открытие первой линии состоялось в 2025 году после многолетнего планирования и строительства.</p>
+        </header>
+        
+        <div class="metro-map">
+            <div class="line-name">Красная линия</div>
+            <div class="metro-line">
+                <div class="station" data-station="cheremushki">Черёмушки</div>
+                <div class="station" data-station="nastyushkino">Настюшкино</div>
+                <div class="station" data-station="pushkin">Площадь Пушкина</div>
+                <div class="station" data-station="sverdlov">Площадь Свердловского</div>
+                <div class="station" data-station="naberezhnaya">Набережная</div>
+            </div>
+        </div>
+        
+        <div class="station-info" id="cheremushki-info">
+            <h2 class="station-title">Черёмушки</h2>
+            <p class="station-description">
+                Станция "Черёмушки" — первая станция Касимовского метрополитена. Названа в честь живописного района города, известного своими зелёными насаждениями и черёмуховыми аллеями. Архитектура станции сочетает современные технологии с природными мотивами: колонны стилизованы под стволы деревьев, а на потолке установлены светильники, напоминающие соцветия черёмухи. Глубина заложения — 25 метров. Станция оборудована лифтами и эскалаторами для удобства пассажиров.
+            </p>
+        </div>
+        
+        <div class="station-info" id="nastyushkino-info">
+            <h2 class="station-title">Настюшкино</h2>
+            <p class="station-description">
+                "Настюшкино" — станция, названная в честь основательницы района Анастасии Касимовской. Открыта в апреле 2025 года. Оформление посвящено истории города: на стенах размещены мозаичные панно, изображающие важные события из жизни Касимова. Особенность станции — уникальная акустика, позволяющая проводить здесь небольшие концерты народной музыки. На глубине 30 метров находится подземный переход, соединяющий станцию с торговым центром "Касимовский".
+            </p>
+        </div>
+        
+        <div class="station-info" id="pushkin-info">
+            <h2 class="station-title">Площадь Пушкина</h2>
+            <p class="station-description">
+                Станция "Площадь Пушкина" расположена в историческом центре Касимова. Открыта в июне 2025 года. Архитектурный стиль станции сочетает классические элементы с современным дизайном. На стенах — цитаты из произведений Александра Сергеевича Пушкина, который, по преданию, посещал эти места. Под станцией обнаружены археологические находки XVI века, которые теперь выставлены в специальной витрине на платформе. Глубина заложения — 35 метров, это самая глубокая станция красной линии.
+            </p>
+        </div>
+        
+        <div class="station-info" id="sverdlov-info">
+            <h2 class="station-title">Площадь Свердловского</h2>
+            <p class="station-description">
+                "Площадь Свердловского" — пересадочная станция будущей синей линии Касимовского метро. Открыта в августе 2025 года. Современный дизайн с элементами хай-тек символизирует развитие и прогресс города. Особенность станции — 80-метровый стеклянный купол, через который проникает естественный свет. Ночью купол подсвечивается разноцветными огнями, создавая неповторимую атмосферу. На станции работает выставка, посвященная истории строительства касимовского метрополитена.
+            </p>
+        </div>
+        
+        <div class="station-info" id="naberezhnaya-info">
+            <h2 class="station-title">Набережная</h2>
+            <p class="station-description">
+                Конечная станция "Набережная" открыта в октябре 2025 года. Расположена на берегу реки Ока, откуда открывается прекрасный вид на город. Оформление станции посвящено речному судоходству и истории касимовского порта. Потолок платформы стилизован под волны, а колонны напоминают корабельные мачты. С станции можно напрямую попасть на речной вокзал. Глубина заложения — 15 метров, это самая мелкая станция красной линии. Рядом со станцией находится парк с фонтанами и смотровой площадкой.
+            </p>
+        </div>
+        
+        <div class="history-section">
+            <h2 class="history-title">История Касимовского метрополитена</h2>
+            <div class="history-content">
+                <p>Идея строительства метро в Касимове возникла ещё в 1990-х годах, когда город начал активно развиваться как культурный и туристический центр. Первые проектные предложения были представлены в 1995 году, но из-за экономических трудностей реализация проекта была отложена.</p>
+                
+                <p>В 2010-х годах, с ростом населения и увеличением транспортной нагрузки, вопрос о строительстве метро снова стал актуальным. В 2018 году был утверждён окончательный проект первой очереди — Красной линии, соединяющей жилые районы с историческим центром и набережной.</p>
+                
+                <p>Строительство началось в 2020 году и велось ускоренными темпами. Несмотря на сложные геологические условия и необходимость сохранения исторического облика города, работы были завершены в запланированные сроки.</p>
+                
+                <p>Торжественное открытие первой очереди Касимовского метрополитена состоялось 15 января 2025 года. Первыми были введены в эксплуатацию пять станций: "Черёмушки", "Настюшкино", "Площадь Пушкина", "Площадь Свердловского" и "Набережная".</p>
+                
+                <p>Касимовское метро стало символом современного развития города, гармонично сочетающего богатое историческое наследие с передовыми технологиями.</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 Касимовский метрополитен. Официальный сайт.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const stations = document.querySelectorAll('.station');
+            const infoSections = document.querySelectorAll('.station-info');
+            
+            stations.forEach(station => {
+                station.addEventListener('click', function() {
+                    const stationId = this.getAttribute('data-station');
+                    
+                    // Убираем активный класс у всех станций
+                    stations.forEach(s => s.classList.remove('active'));
+                    
+                    // Добавляем активный класс текущей станции
+                    this.classList.add('active');
+                    
+                    // Скрываем все информационные блоки
+                    infoSections.forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    
+                    // Показываем соответствующий информационный блок
+                    const infoSection = document.getElementById(`${stationId}-info`);
+                    if (infoSection) {
+                        infoSection.classList.add('active');
+                        
+                        // Плавная прокрутка к информационному блоку
+                        infoSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+            
+            // Активируем первую станцию по умолчанию
+            if (stations.length > 0) {
+                stations[0].click();
+            }
+        });
+    </script>
+</body>
+</html>
